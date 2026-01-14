@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Összeadás és kivonás – 10-es számkör</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f7ff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #333; }
+    .task { font-size: 28px; margin: 20px 0; }
+    input {
+      font-size: 22px;
+      width: 80px;
+      text-align: center;
+    }
+    button {
+      font-size: 18px;
+      padding: 8px 16px;
+      margin-top: 10px;
+    }
+    .balloons {
+      font-size: 30px;
+      margin: 15px 0;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Számoljunk együtt! 🎈</h1>
+
+<div class="balloons" id="balloons">🎈🎈🎈🎈🎈</div>
+
+<div class="task" id="task"> </div>
+
+<input type="number" id="answer" />
+<br>
+<button onclick="checkAnswer()">Ellenőrzés</button>
+
+<div class="result" id="result"></div>
+
+<script>
+  let lives = 5;
+  let correct = 0;
+  let total = 0;
+  let currentAnswer = 0;
+
+  function newTask() {
+    let a = Math.floor(Math.random() * 11);
+    let b = Math.floor(Math.random() * 11);
+    let isAddition = Math.random() < 0.5;
+
+    if (isAddition && a + b <= 10) {
+      currentAnswer = a + b;
+      document.getElementById('task').innerText = `${a} + ${b} = ?`;
+    } else {
+      if (a < b) [a, b] = [b, a];
+      currentAnswer = a - b;
+      document.getElementById('task').innerText = `${a} - ${b} = ?`;
+    }
+    document.getElementById('answer').value = '';
+    document.getElementById('answer').focus();
+  }
+
+  function updateBalloons() {
+    document.getElementById('balloons').innerText = '🎈'.repeat(lives);
+  }
+
+  function checkAnswer() {
+    let userAnswer = Number(document.getElementById('answer').value);
+    if (isNaN(userAnswer)) return;
+
+    total++;
+    if (userAnswer === currentAnswer) {
+      correct++;
+    } else {
+      lives--;
+      updateBalloons();
+    }
+
+    if (lives <= 0) {
+      let percent = Math.round((correct / total) * 100);
+      document.getElementById('task').innerText = 'Vége a játéknak!';
+      document.getElementById('result').innerHTML =
+        `Helyes válaszok: ${correct} / ${total}<br>Teljesítmény: ${percent}%`;
+      return;
+    }
+
+    newTask();
+  }
+
+  newTask();
+</script>
+
+</body>
+</html>
